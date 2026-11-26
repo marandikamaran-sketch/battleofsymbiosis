@@ -13,7 +13,7 @@ STATIC_DIR = BASE_DIR / "static"
 
 app = FastAPI(
     title="Ecology Lab 3D API",
-    version="5.1.0",
+    version="6.0.0",
     description="API pendukung media pembelajaran Ecology Lab 3D.",
 )
 
@@ -54,7 +54,7 @@ def rk4_step(state: tuple[float, float], dt: float) -> tuple[float, float]:
 
 @app.get("/api/health")
 def health() -> dict[str, str]:
-    return {"status": "ok", "app": "Ecology Lab 3D", "version": "5.1.0"}
+    return {"status": "ok", "app": "Ecology Lab 3D", "version": "6.0.0"}
 
 
 @app.post("/api/simulation/lotka-volterra")

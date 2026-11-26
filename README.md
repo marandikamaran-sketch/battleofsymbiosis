@@ -1,6 +1,13 @@
 # Ecology Lab 3D — GitHub + Vercel Ready
 
-Project ini berisi media pembelajaran Ecology Lab 3D versi 5 (Arena Simbiosis Bergambar), backend FastAPI, dan konfigurasi deployment Vercel.
+Project ini berisi media pembelajaran Ecology Lab 3D versi 7 (Arena Simbiosis Bergambar + Eksperimen Ekosistem Sawah), backend FastAPI, dan konfigurasi deployment Vercel.
+
+## Pembaruan tampilan V7
+
+- Panel instruksi dan percobaan pada Zona 3 berada di sisi kanan layar desktop agar piramida trofik 3D tetap terlihat.
+- Pada layar kecil, panel berubah menjadi panel bawah dengan area gulir agar objek 3D tetap terlihat.
+- Tombol **Sembunyikan panel / Tampilkan panel** memberi ruang pandang tambahan saat mengamati simulasi.
+- Logika susun trofik dan skenario percobaan tetap dipertahankan.
 
 ## Struktur project
 
@@ -106,3 +113,19 @@ Setelah repository terhubung ke Vercel, setiap perubahan yang di-push ke branch 
 - Paket ini disiapkan agar dapat diunggah oleh pemilik akun GitHub/Vercel. Paket ini tidak mengunggah atau menerbitkan project ke akun Anda secara otomatis.
 - Jangan memasukkan password, token, atau secret akun ke dalam source code maupun repository.
 - Endpoint `/api/biomass/check` dan `/api/quiz/check` merupakan endpoint kompatibilitas yang hanya mengonfirmasi payload diterima; validasi aktivitas kuis tetap berada pada frontend versi ini.
+
+
+## F. Zona 3 — Eksperimen “Bagaimana Jika Satu Komponen Hilang?”
+
+Setelah siswa menyusun empat tingkat trofik, mereka dapat memilih salah satu komponen untuk disimulasikan hilang: tanaman padi, tikus sawah, ular sawah, atau elang Jawa. Model 3D menampilkan perubahan ukuran organisme secara ilustratif dan panel menjelaskan kemungkinan dampak pada tiga komponen lain.
+
+| Komponen yang hilang | Dampak yang diperkirakan dalam rantai contoh |
+|---|---|
+| Padi | Tikus kekurangan sumber makanan; ular dan elang dapat ikut menurun atau berpindah. |
+| Tikus | Kerusakan padi dapat berkurang sementara; ular dan elang dapat kehilangan salah satu sumber makanan. |
+| Ular | Tikus dapat meningkat dan merusak padi; elang dapat kehilangan salah satu mangsa. |
+| Elang | Ular dapat meningkat; tikus dapat menurun; tekanan pada padi mungkin berkurang. |
+
+**Penting:** seluruh dampak adalah prediksi kualitatif dari rantai sederhana padi → tikus → ular → elang, bukan hasil pengukuran lapangan. Dalam ekosistem nyata, organisme dapat memiliki mangsa atau sumber makanan lain, bermigrasi, dan dipengaruhi musim serta aktivitas manusia. Bila tikus dikendalikan, pembelajaran menekankan Pengendalian Hama Terpadu (PHT) dan perlindungan predator alami; penggunaan racun yang tidak tepat dapat menimbulkan risiko keracunan sekunder pada hewan pemangsa.
+
+Angka 10.000, 1.000, 100, dan 10 kkal menggambarkan **energi** pada contoh aturan sekitar 10%, bukan massa biomassa. Untuk menghitung biomassa, dibutuhkan data massa organisme per satuan luas atau volume.

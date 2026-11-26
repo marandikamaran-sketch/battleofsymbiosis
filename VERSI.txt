@@ -1,4 +1,6 @@
-Ecology Lab 3D v5.1 — GitHub & Vercel Ready
-Source UI: v5 Arena Simbiosis Bergambar
+Battle of Symbiosis: Arena Ekologi 3D v7.0 — Eksperimen Ketidakseimbangan Ekosistem
+Source UI: Arena Simbiosis Bergambar + Piramida Trofik 3D
+New feature: What-if experiment (padi, tikus, ular, elang)
+UI revision: Panel Zona 3 dipindahkan ke sisi kanan pada desktop; panel responsif di layar kecil; tersedia tombol sembunyikan/tampilkan panel.
 Backend: FastAPI
 Runtime target: Vercel Python 3.12

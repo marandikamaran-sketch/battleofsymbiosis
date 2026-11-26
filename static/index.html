@@ -129,6 +129,90 @@
       .battle-organism-image { height:190px; }
     }
 
+  
+
+  /* === ZONA 3: PANEL LAB DI SISI KANAN AGAR PIRAMIDA TROFIK 3D TETAP TERLIHAT === */
+  #z3 .z3-control-dock {
+    position: fixed;
+    z-index: 24;
+    top: clamp(118px, 15vh, 150px);
+    right: clamp(10px, 1.4vw, 22px);
+    bottom: 14px;
+    width: min(42vw, 570px);
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - clamp(118px, 15vh, 150px) - 28px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0 4px 4px 0;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    -webkit-overflow-scrolling: touch;
+  }
+  #z3 .z3-dock-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    backdrop-filter: blur(18px);
+  }
+  #z3 .z3-control-dock > .glass-panel:not(.z3-dock-toolbar) {
+    margin-bottom: 10px;
+  }
+  #z3 .z3-control-dock.is-collapsed {
+    width: auto;
+    max-width: calc(100vw - 16px);
+    max-height: none;
+    bottom: auto;
+    overflow: visible;
+    padding: 0;
+  }
+  #z3 .z3-control-dock.is-collapsed > .glass-panel:not(.z3-dock-toolbar) {
+    display: none !important;
+  }
+  #z3 .z3-control-dock.is-collapsed .z3-dock-hint {
+    display: none;
+  }
+  @media (max-width: 900px) and (min-width: 641px) {
+    #z3 .z3-control-dock {
+      top: 128px;
+      right: 10px;
+      bottom: 10px;
+      width: min(52vw, 440px);
+      max-height: calc(100dvh - 138px);
+    }
+  }
+  @media (max-width: 640px) {
+    #z3 {
+      max-height: none !important;
+      overflow: visible !important;
+    }
+    #z3 .z3-control-dock {
+      top: auto;
+      right: 8px;
+      bottom: 8px;
+      left: 8px;
+      width: auto;
+      max-width: none;
+      max-height: 43dvh;
+      padding: 0 2px 2px 0;
+      border-radius: 16px;
+    }
+    #z3 .z3-dock-toolbar {
+      gap: 6px;
+      padding: 8px;
+    }
+    #z3 .z3-control-dock.is-collapsed {
+      right: 8px;
+      left: auto;
+      bottom: 8px;
+      width: auto;
+    }
+  }
+
   </style>
 
   <script type="importmap">
@@ -186,7 +270,7 @@
                 Zona 1: Eksplorasi
               </span>
             </div>
-            <p class="text-[11px] sm:text-xs text-slate-300">Simulasi Ekologi PBR, Shader GLSL & Kinematika Multi-Sendi (IPA Kelas VII)</p>
+            <p class="text-[11px] sm:text-xs text-slate-300">Media IPA Kelas VII • Ekosistem, Simbiosis, Aliran Energi & Studi Kasus</p>
           </div>
         </div>
 
@@ -365,52 +449,93 @@
         </div>
       </section>
 
-      <!-- ================= ZONA 3: PIRAMIDA BIOMASSA & ENERGI 3D ================= -->
+      <!-- ================= ZONA 3: PIRAMIDA TROFIK 3D & EKSPERIMEN EKOSISTEM ================= -->
       <section id="z3" class="zona-panel pointer-auto">
-        <div class="glass-panel rounded-2xl p-4 max-w-4xl mx-auto">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div>
-              <h3 class="text-sm sm:text-base font-extrabold text-amber-300">🔺 Susun Piramida Biomassa & Aliran Energi 10% (Sawah)</h3>
-              <p class="text-xs text-slate-300">Susun berurutan dari <strong class="text-teal-300">Trofik 1 (10.000 kkal)</strong> menuju <strong class="text-amber-300">Trofik 4 (10 kkal)</strong>.</p>
+        <div id="z3ControlDock" class="z3-control-dock custom-scroll">
+          <div class="z3-dock-toolbar glass-panel rounded-xl px-3 py-2">
+            <div class="min-w-0">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-teal-200">Laboratorium Ekosistem Sawah</div>
+              <div class="z3-dock-hint text-[10px] text-slate-300">Piramida 3D tetap terlihat di sisi kiri</div>
             </div>
-            <div class="flex items-center gap-2 text-xs font-bold bg-slate-900/80 px-3 py-1.5 rounded-xl border border-slate-700">
-              <span>Trofik Terbuka:</span>
-              <span id="trofikCounter" class="text-teal-400">0 / 4</span>
+            <button id="z3PanelToggle" type="button" onclick="toggleZ3Panel()"
+              class="shrink-0 rounded-lg border border-teal-300/30 bg-slate-900/90 px-3 py-2 text-[11px] font-bold text-teal-100 hover:bg-teal-900/70"
+              aria-expanded="true" aria-controls="z3ControlDock">Sembunyikan panel ◀</button>
+          </div>
+          <div class="glass-panel rounded-2xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-sm sm:text-base font-extrabold text-amber-300">🔺 Piramida Biomassa 3D & Aliran Energi Ekosistem Sawah</h3>
+                <p class="text-xs text-slate-300">Susun dari <strong class="text-teal-300">Trofik I (Produsen)</strong> sampai <strong class="text-amber-300">Trofik IV (Konsumen Puncak)</strong>.</p>
+              </div>
+              <div class="flex items-center gap-2 text-xs font-bold bg-slate-900/80 px-3 py-1.5 rounded-xl border border-slate-700">
+                <span>Trofik Terbuka:</span>
+                <span id="trofikCounter" class="text-teal-400">0 / 4</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-2.5" id="orgPool">
+              <button onclick="pickTrofik(4, '🦅 Elang Jawa (10 kkal)', this)" class="org-btn p-2.5 rounded-xl bg-slate-800/90 hover:bg-teal-900/60 border border-teal-400/50 text-white font-bold text-xs sm:text-sm transition flex flex-col items-center gap-1">
+                <span class="text-2xl">🦅</span><span>Elang Jawa</span>
+              </button>
+              <button onclick="pickTrofik(1, '🌾 Tanaman Padi (10.000 kkal)', this)" class="org-btn p-2.5 rounded-xl bg-slate-800/90 hover:bg-teal-900/60 border border-teal-400/50 text-white font-bold text-xs sm:text-sm transition flex flex-col items-center gap-1">
+                <span class="text-2xl">🌾</span><span>Tanaman Padi</span>
+              </button>
+              <button onclick="pickTrofik(3, '🐍 Ular Sawah (100 kkal)', this)" class="org-btn p-2.5 rounded-xl bg-slate-800/90 hover:bg-teal-900/60 border border-teal-400/50 text-white font-bold text-xs sm:text-sm transition flex flex-col items-center gap-1">
+                <span class="text-2xl">🐍</span><span>Ular Sawah</span>
+              </button>
+              <button onclick="pickTrofik(2, '🐀 Tikus Sawah (1.000 kkal)', this)" class="org-btn p-2.5 rounded-xl bg-slate-800/90 hover:bg-teal-900/60 border border-teal-400/50 text-white font-bold text-xs sm:text-sm transition flex flex-col items-center gap-1">
+                <span class="text-2xl">🐀</span><span>Tikus Sawah</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1.5 text-center text-[11px] font-bold mb-2">
+              <div id="slotBadge1" class="py-1.5 px-2 rounded-lg bg-slate-900/80 border border-dashed border-slate-600 text-slate-400">I. Produsen</div>
+              <div id="slotBadge2" class="py-1.5 px-2 rounded-lg bg-slate-900/80 border border-dashed border-slate-600 text-slate-400">II. Konsumen I</div>
+              <div id="slotBadge3" class="py-1.5 px-2 rounded-lg bg-slate-900/80 border border-dashed border-slate-600 text-slate-400">III. Konsumen II</div>
+              <div id="slotBadge4" class="py-1.5 px-2 rounded-lg bg-slate-900/80 border border-dashed border-slate-600 text-slate-400">IV. Puncak</div>
+            </div>
+
+            <div id="pyramidStatus" class="text-center text-xs sm:text-sm font-bold text-amber-300 min-h-[20px]">
+              Mulai dengan memilih Produsen (penangkap energi matahari di sawah).
+            </div>
+            <div class="mt-3 rounded-xl border border-amber-300/25 bg-amber-950/25 p-2.5 text-[11px] leading-relaxed text-amber-100">
+              <strong>Catatan konsep:</strong> angka 10.000 → 1.000 → 100 → 10 <strong>kkal</strong> adalah contoh aliran energi dengan kaidah sekitar 10%, bukan data massa biomassa dalam gram. Bentuk piramida 3D di sini memvisualisasikan tingkat trofik; perubahan ukuran organisme pada percobaan adalah ilustrasi kecenderungan populasi/biomassa, bukan hasil pengukuran lapangan.
             </div>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-2.5" id="orgPool">
-            <button onclick="pickTrofik(4, '🦅 Elang Jawa (10 kkal)', this)"
-              class="org-btn p-2.5 rounded-xl bg-slate-800/90 hover:bg-teal-900/60 border border-teal-400/50 text-white font-bold text-xs sm:text-sm transition flex flex-col items-center gap-1">
-              <span class="text-2xl">🦅</span>
-              <span>Elang Jawa</span>
-            </button>
-            <button onclick="pickTrofik(1, '🌾 Tanaman Padi (10.000 kkal)', this)"
-              class="org-btn p-2.5 rounded-xl bg-slate-800/90 hover:bg-teal-900/60 border border-teal-400/50 text-white font-bold text-xs sm:text-sm transition flex flex-col items-center gap-1">
-              <span class="text-2xl">🌾</span>
-              <span>Tanaman Padi</span>
-            </button>
-            <button onclick="pickTrofik(3, '🐍 Ular Sawah (100 kkal)', this)"
-              class="org-btn p-2.5 rounded-xl bg-slate-800/90 hover:bg-teal-900/60 border border-teal-400/50 text-white font-bold text-xs sm:text-sm transition flex flex-col items-center gap-1">
-              <span class="text-2xl">🐍</span>
-              <span>Ular Sawah</span>
-            </button>
-            <button onclick="pickTrofik(2, '🐀 Tikus Sawah (1.000 kkal)', this)"
-              class="org-btn p-2.5 rounded-xl bg-slate-800/90 hover:bg-teal-900/60 border border-teal-400/50 text-white font-bold text-xs sm:text-sm transition flex flex-col items-center gap-1">
-              <span class="text-2xl">🐀</span>
-              <span>Tikus Sawah</span>
-            </button>
-          </div>
+          <div class="glass-panel rounded-2xl p-4 border border-rose-300/25">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+              <div>
+                <div class="text-[11px] uppercase tracking-wider font-extrabold text-rose-300">🧪 Laboratorium Ekosistem Sawah</div>
+                <h3 class="text-base sm:text-lg font-extrabold text-white">Bagaimana Jika Satu Komponen Hilang?</h3>
+                <p class="text-xs text-slate-300 mt-1">Pilih satu organisme yang hilang. Amati perubahan pada tiga komponen lainnya di piramida 3D.</p>
+              </div>
+              <span id="experimentReadyBadge" class="text-[10px] rounded-full px-2.5 py-1 bg-amber-500/15 text-amber-200 border border-amber-300/25">Selesaikan piramida dahulu</span>
+            </div>
 
-          <div class="grid grid-cols-4 gap-1.5 text-center text-[11px] font-bold mb-2">
-            <div id="slotBadge1" class="py-1.5 px-2 rounded-lg bg-slate-900/80 border border-dashed border-slate-600 text-slate-400">1. Produsen</div>
-            <div id="slotBadge2" class="py-1.5 px-2 rounded-lg bg-slate-900/80 border border-dashed border-slate-600 text-slate-400">2. Konsumen I</div>
-            <div id="slotBadge3" class="py-1.5 px-2 rounded-lg bg-slate-900/80 border border-dashed border-slate-600 text-slate-400">3. Konsumen II</div>
-            <div id="slotBadge4" class="py-1.5 px-2 rounded-lg bg-slate-900/80 border border-dashed border-slate-600 text-slate-400">4. Puncak</div>
-          </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="experimentButtons">
+              <button id="loss-padi" disabled onclick="runTrophicExperiment('padi', this)" class="loss-btn rounded-xl border border-emerald-300/30 bg-emerald-950/50 p-2.5 text-left disabled:opacity-40 disabled:cursor-not-allowed">
+                <span class="text-xl block">🌾</span><strong class="text-xs text-white">Padi hilang</strong><span class="text-[10px] block text-slate-300">Produsen</span>
+              </button>
+              <button id="loss-tikus" disabled onclick="runTrophicExperiment('tikus', this)" class="loss-btn rounded-xl border border-amber-300/30 bg-amber-950/40 p-2.5 text-left disabled:opacity-40 disabled:cursor-not-allowed">
+                <span class="text-xl block">🐀</span><strong class="text-xs text-white">Tikus hilang</strong><span class="text-[10px] block text-slate-300">Konsumen I</span>
+              </button>
+              <button id="loss-ular" disabled onclick="runTrophicExperiment('ular', this)" class="loss-btn rounded-xl border border-sky-300/30 bg-sky-950/40 p-2.5 text-left disabled:opacity-40 disabled:cursor-not-allowed">
+                <span class="text-xl block">🐍</span><strong class="text-xs text-white">Ular hilang</strong><span class="text-[10px] block text-slate-300">Konsumen II</span>
+              </button>
+              <button id="loss-elang" disabled onclick="runTrophicExperiment('elang', this)" class="loss-btn rounded-xl border border-violet-300/30 bg-violet-950/40 p-2.5 text-left disabled:opacity-40 disabled:cursor-not-allowed">
+                <span class="text-xl block">🦅</span><strong class="text-xs text-white">Elang hilang</strong><span class="text-[10px] block text-slate-300">Konsumen puncak</span>
+              </button>
+            </div>
 
-          <div id="pyramidStatus" class="text-center text-xs sm:text-sm font-bold text-amber-300 min-h-[20px]">
-            Mulai dengan memilih Produsen (penangkap energi matahari di sawah).
+            <div id="experimentPrompt" class="mt-3 rounded-xl bg-slate-950/60 border border-slate-700 p-3 text-xs text-slate-300" aria-live="polite">
+              Susun keempat tingkat trofik di atas terlebih dahulu. Setelah lengkap, tombol percobaan akan aktif dan model organisme 3D dapat berubah sesuai skenario.
+            </div>
+            <div id="experimentResult" class="hidden mt-3" aria-live="polite"></div>
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+              <p class="text-[10px] text-slate-400 max-w-xl">Hasil adalah prediksi kualitatif berdasarkan rantai padi → tikus → ular → elang. Di alam nyata, dampak dapat berbeda karena organisme bisa memiliki sumber makanan lain, migrasi, musim, dan campur tangan manusia.</p>
+              <button id="btnResetExperiment" onclick="resetTrophicExperiment()" disabled class="px-3 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-100 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed">↺ Pulihkan kondisi awal</button>
+            </div>
           </div>
         </div>
       </section>
@@ -2214,7 +2339,7 @@ void main() {
 
 
       pyramid3DGroup.add(tierHolder);
-      pyramidTiers.push({ holoMat, lineMat, orgGroup, unlocked: false });
+      pyramidTiers.push({ holoMat, lineMat, orgGroup, unlocked: false, populationScale: 1, baseColor: cfg.color });
     });
 
     const energyFlowParticles = [];
@@ -2520,34 +2645,98 @@ void main() {
       }
     };
 
-    // Zona 3 Piramida Biomassa 3D
+    // Zona 3: susun piramida dan eksperimen gangguan ekosistem.
     let stepP = 0;
+    let activeTrophicExperiment = null;
+
+    function setExperimentAvailability(ready) {
+      document.querySelectorAll('#experimentButtons .loss-btn').forEach(btn => { btn.disabled = !ready; });
+      document.getElementById('btnResetExperiment').disabled = !ready;
+      const badge = document.getElementById('experimentReadyBadge');
+      badge.textContent = ready ? 'Percobaan siap' : 'Selesaikan piramida dahulu';
+      badge.className = ready
+        ? 'text-[10px] rounded-full px-2.5 py-1 bg-emerald-500/15 text-emerald-200 border border-emerald-300/25'
+        : 'text-[10px] rounded-full px-2.5 py-1 bg-amber-500/15 text-amber-200 border border-amber-300/25';
+    }
+
+    const trophicExperiments = {
+      padi: {
+        title: '🌾 Percobaan: tanaman padi hilang',
+        intro: 'Produsen utama pada rantai makanan contoh ini tidak tersedia. Aliran energi dari matahari ke konsumen melalui padi terputus.',
+        scales: [0, 0.18, 0.22, 0.28],
+        outcomes: [
+          ['Padi', 'HILANG', 'Produsen tidak tersedia sehingga sumber energi/makanan pada rantai ini terputus.'],
+          ['Tikus sawah', 'MENURUN TAJAM', 'Kehilangan sumber makanan utama; populasinya dapat turun atau berpindah mencari makanan.'],
+          ['Ular sawah', 'MENURUN', 'Tikus berkurang sehingga mangsa untuk ular juga semakin sedikit.'],
+          ['Elang Jawa', 'MENURUN / BERPINDAH', 'Ular berkurang; elang dapat mencari mangsa lain atau berpindah area.']
+        ],
+        conclusion: 'Kemungkinan dampak: rantai makanan sawah melemah dari tingkat dasar. Jika produsen tidak pulih, konsumen pada tingkat lebih tinggi ikut terdampak karena pasokan energi dan makanan berkurang.'
+      },
+      tikus: {
+        title: '🐀 Percobaan: tikus sawah dibasmi petani',
+        intro: 'Tikus sebagai konsumen primer berkurang drastis. Kerusakan tanaman padi oleh tikus dapat turun pada awalnya, tetapi hubungan makan-dimakan ikut berubah.',
+        scales: [1.18, 0, 0.38, 0.48],
+        outcomes: [
+          ['Padi', 'CENDERUNG MENINGKAT', 'Lebih sedikit padi dimakan tikus sehingga tanaman dapat pulih sementara. Wereng dan hama lain tetap perlu dipantau.'],
+          ['Tikus sawah', 'HILANG / SANGAT RENDAH', 'Populasi turun akibat pembasmian. Jika dilakukan tanpa kendali, keseimbangan rantai makanan terganggu.'],
+          ['Ular sawah', 'CENDERUNG MENURUN', 'Salah satu sumber makanan utama berkurang; ular dapat mencari mangsa lain atau berpindah.'],
+          ['Elang Jawa', 'DAPAT MENURUN / BERUBAH MANGSA', 'Jika ular berkurang, ketersediaan mangsa elang dalam rantai contoh ini ikut berkurang.']
+        ],
+        conclusion: 'Kesimpulan: membasmi tikus dapat mengurangi kerusakan padi dalam jangka pendek, tetapi pembasmian total dapat mengurangi makanan predator alami. Jika racun digunakan secara tidak tepat, predator yang memakan tikus berisiko keracunan sekunder. Pilihan yang lebih bijak adalah Pengendalian Hama Terpadu (PHT), menjaga predator alami, dan memantau populasi hama.'
+      },
+      ular: {
+        title: '🐍 Percobaan: ular sawah hilang',
+        intro: 'Predator tikus pada rantai contoh berkurang. Tekanan pemangsaan terhadap tikus melemah.',
+        scales: [0.55, 1.42, 0, 0.52],
+        outcomes: [
+          ['Padi', 'CENDERUNG MENURUN', 'Lebih banyak tikus dapat memakan padi sehingga risiko kerusakan tanaman meningkat.'],
+          ['Tikus sawah', 'CENDERUNG MENINGKAT', 'Predator alaminya berkurang; populasi tikus dapat meningkat jika makanan dan habitat mendukung.'],
+          ['Ular sawah', 'HILANG', 'Komponen predator ini tidak ada sehingga pengendalian alami tikus melemah.'],
+          ['Elang Jawa', 'DAPAT MENURUN / BERPINDAH', 'Salah satu mangsa dalam rantai contoh berkurang; elang mungkin mencari mangsa lain.']
+        ],
+        conclusion: 'Kemungkinan dampak: tikus meningkat dan padi lebih banyak rusak. Ini sejalan dengan prinsip dalam materi bahwa hilangnya predator alami dapat memicu ledakan hama dan mengganggu hasil panen.'
+      },
+      elang: {
+        title: '🦅 Percobaan: elang Jawa hilang',
+        intro: 'Konsumen puncak pada rantai contoh tidak ada. Tekanan pemangsaan terhadap ular dapat berkurang.',
+        scales: [1.12, 0.78, 1.38, 0],
+        outcomes: [
+          ['Padi', 'DAPAT PULIH', 'Jika ular meningkat dan tikus terkendali, kerusakan padi dapat berkurang. Ini bukan jaminan karena faktor lain juga berpengaruh.'],
+          ['Tikus sawah', 'DAPAT MENURUN', 'Jika jumlah ular meningkat, tekanan pemangsaan pada tikus dapat bertambah.'],
+          ['Ular sawah', 'CENDERUNG MENINGKAT', 'Berkurangnya predator puncak dapat membuat ular lebih banyak, selama makanan dan habitat tersedia.'],
+          ['Elang Jawa', 'HILANG', 'Konsumen puncak pada rantai makanan contoh tidak tersedia.']
+        ],
+        conclusion: 'Kemungkinan dampak: ular dapat meningkat dan menekan tikus. Namun, hilangnya elang tetap mengurangi keanekaragaman serta kestabilan ekosistem; prediksi ini berlaku pada rantai sederhana dan tidak berarti elang boleh dihilangkan.'
+      }
+    };
+
     window.pickTrofik = function(trofikLevel, label, btn) {
       const status = document.getElementById('pyramidStatus');
       if (trofikLevel === stepP + 1) {
         stepP++;
         const tier = pyramidTiers[stepP - 1];
         tier.unlocked = true;
+        tier.populationScale = 1;
         tier.orgGroup.visible = true;
         tier.holoMat.opacity = 0.34;
         tier.lineMat.opacity = 1.0;
-
         btn.disabled = true;
         btn.classList.add('opacity-40', 'cursor-not-allowed');
 
         const badge = document.getElementById('slotBadge' + stepP);
         badge.innerText = label.split(' (')[0];
         badge.className = 'py-1.5 px-2 rounded-lg bg-emerald-600/80 border border-emerald-300 text-white shadow';
-
         document.getElementById('trofikCounter').innerText = `${stepP} / 4`;
 
         if (stepP === 4) {
           status.className = 'text-center text-xs sm:text-sm font-extrabold text-emerald-300';
-          status.innerText = '🎉 Sempurna! Efisiensi transfer energi 10% (10.000 → 1.000 → 100 → 10 kkal) aktif!';
+          status.innerText = '🎉 Susunan lengkap! Energi contoh: 10.000 → 1.000 → 100 → 10 kkal (sekitar 10% diteruskan tiap tingkat). Sekarang lakukan percobaan.';
           energyFlowParticles.forEach(p => p.mesh.visible = true);
           const peakPos = new THREE.Vector3();
           pyramidTiers[3].orgGroup.getWorldPosition(peakPos);
           spawnCrystalBurst(peakPos, 0xfde047);
+          setExperimentAvailability(true);
+          document.getElementById('experimentPrompt').textContent = 'Pilih salah satu organisme yang dihilangkan. Ukuran model 3D akan menyesuaikan kecenderungan perubahan populasi, lalu baca kemungkinan dampak pada komponen lain.';
         } else {
           status.className = 'text-center text-xs sm:text-sm font-bold text-teal-300';
           status.innerText = `✅ Benar (${label})! Lanjutkan ke tingkat trofik ${stepP + 1}.`;
@@ -2556,6 +2745,60 @@ void main() {
         status.className = 'text-center text-xs sm:text-sm font-bold text-rose-400';
         status.innerText = `⚠️ Urutan trofik belum tepat! Sekarang pilih organisme untuk Trofik ${stepP + 1}.`;
       }
+    };
+
+    window.runTrophicExperiment = function(key, button) {
+      if (stepP < 4) return;
+      const exp = trophicExperiments[key];
+      if (!exp) return;
+      activeTrophicExperiment = key;
+      document.querySelectorAll('#experimentButtons .loss-btn').forEach(b => {
+        b.classList.remove('ring-2', 'ring-white', 'shadow-lg');
+      });
+      if (button) button.classList.add('ring-2', 'ring-white', 'shadow-lg');
+
+      pyramidTiers.forEach((tier, idx) => {
+        tier.orgGroup.visible = true;
+        tier.populationScale = exp.scales[idx];
+        const isMissing = exp.scales[idx] <= 0.02;
+        tier.holoMat.opacity = isMissing ? 0.10 : Math.min(0.38, 0.20 + exp.scales[idx] * 0.12);
+        tier.lineMat.color.set(isMissing ? 0xf87171 : tier.baseColor);
+      });
+      // Aliran partikel energi dihentikan pada percobaan karena satu mata rantai terputus.
+      energyFlowParticles.forEach(p => p.mesh.visible = false);
+
+      const rows = exp.outcomes.map((o, i) => {
+        const badgeColor = o[1].includes('HILANG') ? 'bg-rose-500/20 text-rose-200 border-rose-300/30' :
+          o[1].includes('MENINGKAT') || o[1].includes('PULIH') ? 'bg-emerald-500/20 text-emerald-200 border-emerald-300/30' :
+          'bg-amber-500/20 text-amber-100 border-amber-300/30';
+        return `<div class="rounded-xl border border-slate-700 bg-slate-950/55 p-2.5">
+          <div class="flex items-center justify-between gap-2"><strong class="text-xs text-white">${['🌾','🐀','🐍','🦅'][i]} ${o[0]}</strong><span class="text-[9px] font-extrabold px-2 py-1 rounded-full border ${badgeColor}">${o[1]}</span></div>
+          <p class="text-[11px] leading-relaxed text-slate-300 mt-1.5">${o[2]}</p>
+        </div>`;
+      }).join('');
+
+      document.getElementById('experimentPrompt').innerHTML = `<div class="text-sm font-extrabold text-amber-200">${exp.title}</div><p class="text-xs text-slate-300 mt-1">${exp.intro}</p>`;
+      const result = document.getElementById('experimentResult');
+      result.classList.remove('hidden');
+      result.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${rows}</div>
+        <div class="mt-2 rounded-xl border border-teal-300/25 bg-teal-950/35 p-3"><strong class="text-xs text-teal-200">🔎 Analisis dampak ekosistem</strong><p class="text-xs text-slate-200 leading-relaxed mt-1">${exp.conclusion}</p></div>`;
+      document.getElementById('pyramidStatus').className = 'text-center text-xs sm:text-sm font-extrabold text-rose-200';
+      document.getElementById('pyramidStatus').innerText = `🧪 Percobaan aktif: ${exp.title.replace(/^\S+\s*/, '')}. Amati ukuran organisme 3D dan hasil analisis di panel.`;
+    };
+
+    window.resetTrophicExperiment = function() {
+      activeTrophicExperiment = null;
+      pyramidTiers.forEach(tier => {
+        tier.populationScale = 1;
+        tier.holoMat.opacity = tier.unlocked ? 0.34 : 0.16;
+        tier.lineMat.color.set(tier.baseColor);
+      });
+      energyFlowParticles.forEach(p => p.mesh.visible = stepP === 4);
+      document.querySelectorAll('#experimentButtons .loss-btn').forEach(b => b.classList.remove('ring-2', 'ring-white', 'shadow-lg'));
+      document.getElementById('experimentResult').classList.add('hidden');
+      document.getElementById('experimentPrompt').textContent = 'Kondisi awal dipulihkan. Semua organisme kembali ke tingkat populasi ilustratif semula.';
+      document.getElementById('pyramidStatus').className = 'text-center text-xs sm:text-sm font-extrabold text-emerald-300';
+      document.getElementById('pyramidStatus').innerText = '✅ Kondisi awal ekosistem sawah dipulihkan. Coba skenario kehilangan organisme lainnya.';
     };
 
     // Zona 4 Kuis Studi Kasus
@@ -2723,6 +2966,11 @@ void main() {
       document.getElementById('fbBlue').innerText = '';
 
       stepP = 0;
+      activeTrophicExperiment = null;
+      setExperimentAvailability(false);
+      document.getElementById('experimentResult').classList.add('hidden');
+      document.getElementById('experimentPrompt').textContent = 'Susun keempat tingkat trofik di atas terlebih dahulu. Setelah lengkap, tombol percobaan akan aktif dan model organisme 3D dapat berubah sesuai skenario.';
+      document.querySelectorAll('#experimentButtons .loss-btn').forEach(b => b.classList.remove('ring-2', 'ring-white', 'shadow-lg'));
       document.getElementById('trofikCounter').innerText = '0 / 4';
       document.getElementById('pyramidStatus').innerText = 'Mulai dengan memilih Produsen (penangkap energi matahari di sawah).';
       document.querySelectorAll('#orgPool .org-btn').forEach(b => {
@@ -2737,6 +2985,7 @@ void main() {
       }
       pyramidTiers.forEach(t => {
         t.unlocked = false;
+        t.populationScale = 1;
         t.orgGroup.visible = false;
         t.orgGroup.scale.setScalar(0.01);
         t.holoMat.opacity = 0.16;
@@ -2942,7 +3191,8 @@ void main() {
       // Kinematika Piramida Biomassa 3D Zona 3
       pyramidTiers.forEach((tier, idx) => {
         if (tier.unlocked) {
-          tier.orgGroup.scale.lerp(new THREE.Vector3(1, 1, 1), 0.12);
+          const popScale = Math.max(0.001, tier.populationScale ?? 1);
+          tier.orgGroup.scale.lerp(new THREE.Vector3(popScale, popScale, popScale), 0.075);
           if (idx === 1) {
             tier.orgGroup.rotation.y += dt * 0.85;
           }
@@ -2980,6 +3230,16 @@ void main() {
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
+
+
+    window.toggleZ3Panel = function() {
+      const dock = document.getElementById('z3ControlDock');
+      const button = document.getElementById('z3PanelToggle');
+      if (!dock || !button) return;
+      const collapsed = dock.classList.toggle('is-collapsed');
+      button.textContent = collapsed ? 'Tampilkan panel ▶' : 'Sembunyikan panel ◀';
+      button.setAttribute('aria-expanded', String(!collapsed));
+    };
 
     // Jalankan loop langsung setelah seluruh scene berhasil dibuat; jangan menunggu window.onload.
     const loader = document.getElementById('loader');
