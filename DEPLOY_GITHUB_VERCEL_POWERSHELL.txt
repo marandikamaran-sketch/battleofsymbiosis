@@ -1,0 +1,12 @@
+# Jalankan dari PowerShell yang berada di folder project:
+# Ganti USERNAME dan nama repository jika berbeda.
+
+git init
+git add .
+git commit -m "Upload Ecology Lab 3D"
+git branch -M main
+git remote add origin https://github.com/USERNAME/ecology-lab-3d.git
+git push -u origin main
+
+# Setelah push:
+# Vercel Dashboard > Add New > Project > Import repository > Deploy.

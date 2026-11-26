@@ -1,0 +1,4 @@
+Ecology Lab 3D v5.1 — GitHub & Vercel Ready
+Source UI: v5 Arena Simbiosis Bergambar
+Backend: FastAPI
+Runtime target: Vercel Python 3.12
