@@ -1,6 +1,14 @@
-Battle of Symbiosis: Arena Ekologi 3D v7.0 — Eksperimen Ketidakseimbangan Ekosistem
-Source UI: Arena Simbiosis Bergambar + Piramida Trofik 3D
-New feature: What-if experiment (padi, tikus, ular, elang)
-UI revision: Panel Zona 3 dipindahkan ke sisi kanan pada desktop; panel responsif di layar kecil; tersedia tombol sembunyikan/tampilkan panel.
-Backend: FastAPI
-Runtime target: Vercel Python 3.12
+BATTLE OF SYMBIOSIS — VERSI 10.1
+Tema utama: Lanskap Ekosistem Pedesaan 3D
+
+Pembaruan:
+- Lingkungan 3D menjadi satu daratan luas menyambung hingga pegunungan.
+- Rumah-rumah desa, jalan tanah, kebun/taman pepohonan, dan papan penanda lokasi.
+- Petak sawah berair dan berlumpur dengan tanaman padi berbaris, pematang, dan petani.
+- Tikus sawah, ular di tepi pematang, dan elang terbang di atas lahan.
+- Peternakan kerbau dengan padang rumput berpagar, kandang, jerami, dan kubangan air.
+- Lima tombol Jelajah memfokuskan kamera ke sawah, tikus/ular, elang, peternakan, dan taman.
+- Optimasi Three.js: InstancedMesh untuk objek berulang, tessellation adaptif, rasio piksel adaptif, dan bayangan/PMREM disederhanakan pada perangkat rendah.
+- Zona piramida biomassa, arena simbiosis, dan kuis tetap tersedia.
+
+Catatan: objek 3D adalah rekonstruksi prosedural edukatif, bukan fotogrametri atau pemindaian spesimen. Dampak eksperimen merupakan simulasi kualitatif, bukan pengukuran lapangan.

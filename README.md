@@ -1,131 +1,46 @@
-# Ecology Lab 3D — GitHub + Vercel Ready
+# Battle of Symbiosis — Ekosistem Pedesaan 3D (V10.1)
 
-Project ini berisi media pembelajaran Ecology Lab 3D versi 7 (Arena Simbiosis Bergambar + Eksperimen Ekosistem Sawah), backend FastAPI, dan konfigurasi deployment Vercel.
+Project media pembelajaran IPA Kelas VII dengan lingkungan Three.js berupa daratan pedesaan luas. Di dalamnya terdapat pegunungan, rumah warga, jalan desa, petak sawah, tanaman padi, petani, tikus, ular, elang, peternakan kerbau, taman pohon, serta zona pembelajaran dan eksperimen ekosistem.
 
-## Pembaruan tampilan V7
+## Fitur utama
 
-- Panel instruksi dan percobaan pada Zona 3 berada di sisi kanan layar desktop agar piramida trofik 3D tetap terlihat.
-- Pada layar kecil, panel berubah menjadi panel bawah dengan area gulir agar objek 3D tetap terlihat.
-- Tombol **Sembunyikan panel / Tampilkan panel** memberi ruang pandang tambahan saat mengamati simulasi.
-- Logika susun trofik dan skenario percobaan tetap dipertahankan.
+- **Lanskap 3D luas:** daratan menyambung ke pegunungan dengan kabut jarak, pencahayaan siang/senja, dan kamera OrbitControls.
+- **Zona sawah:** petak berair dan berlumpur, padi berbaris, pematang, petani, serta fauna sawah (tikus, ular, elang).
+- **Peternakan kerbau:** padang rumput berpagar, kandang, jerami, dan kubangan.
+- **Taman desa:** kelompok pepohonan, jalur taman, dan bangku.
+- **Navigasi lokasi:** lima tombol kamera untuk sawah, tikus/ular, elang, peternakan kerbau, dan taman desa.
+- **Pembelajaran:** arena simbiosis, piramida trofik 3D, simulasi perubahan ekosistem, dan kuis tetap tersedia.
+- **Optimasi perangkat:** InstancedMesh untuk tanaman/objek berulang, tessellation tanah adaptif, pixel ratio adaptif, serta penyederhanaan shadow map dan environment map pada perangkat rendah.
 
 ## Struktur project
 
 ```text
 EcologyLab_GitHub_Vercel_Ready/
-├── main.py                 # FastAPI API + penyaji aplikasi web
+├── main.py                 # FastAPI backend dan penyaji aplikasi
 ├── requirements.txt        # Dependensi Python
-├── vercel.json             # Konfigurasi Vercel minimal
-├── .python-version         # Python 3.12
-├── .gitignore
-├── RUN_WINDOWS.bat         # Menjalankan lokal di Windows
+├── vercel.json             # Konfigurasi Vercel
+├── .python-version         # Versi Python
+├── RUN_WINDOWS.bat         # Menjalankan aplikasi secara lokal
+├── DEPLOY_GITHUB_VERCEL_POWERSHELL.txt
 └── static/
-    ├── index.html          # Aplikasi Ecology Lab 3D
-    └── assets/             # Aset ilustrasi
+    └── index.html          # Frontend Three.js
 ```
 
-## A. Jalankan di komputer Windows
+## Menjalankan di Windows
 
-1. Ekstrak ZIP ke sebuah folder.
-2. Pastikan Python 3.12 terpasang dan perintah `py` dapat digunakan.
-3. Klik dua kali `RUN_WINDOWS.bat`.
+1. Ekstrak ZIP.
+2. Pastikan Python 3.12 terpasang.
+3. Jalankan `RUN_WINDOWS.bat`.
 4. Buka `http://127.0.0.1:8000`.
-5. Tes API melalui `http://127.0.0.1:8000/api/health`.
+5. Endpoint kesehatan API: `http://127.0.0.1:8000/api/health`.
 
-Alternatif melalui terminal:
+## Deploy ke Vercel
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m uvicorn main:app --host 127.0.0.1 --port 8000
-```
+1. Unggah folder project ini ke repository GitHub.
+2. Impor repository tersebut ke Vercel.
+3. Gunakan konfigurasi `vercel.json` dan `main.py` yang disertakan.
+4. Setelah deployment, buka URL yang diberikan Vercel.
 
-## B. Upload ke GitHub
+## Catatan visual dan ilmiah
 
-### Cara dengan GitHub website
-
-1. Masuk ke GitHub dan buat repository baru, misalnya `ecology-lab-3d`.
-2. Pilih **Public** atau **Private** sesuai kebutuhan.
-3. Jangan centang opsi untuk menambahkan README atau file lain karena project ini sudah memilikinya.
-4. Buka repository baru, pilih **Add file → Upload files**.
-5. Ekstrak ZIP ini di komputer, lalu unggah seluruh ISI folder project (bukan ZIP-nya) ke repository.
-6. Pastikan `main.py`, `requirements.txt`, `vercel.json`, `.python-version`, dan folder `static` berada di root repository.
-7. Isi pesan commit, misalnya `Upload Ecology Lab 3D`, lalu pilih **Commit changes**.
-
-### Cara dengan Git di Windows
-
-Buka PowerShell di dalam folder project, kemudian jalankan:
-
-```powershell
-git init
-git add .
-git commit -m "Upload Ecology Lab 3D"
-git branch -M main
-git remote add origin https://github.com/USERNAME/ecology-lab-3d.git
-git push -u origin main
-```
-
-Ganti `USERNAME` dengan username GitHub dan sesuaikan nama repository. Bila Git meminta autentikasi, ikuti proses login resmi GitHub di browser.
-
-## C. Deploy dari GitHub ke Vercel
-
-1. Masuk ke Vercel dan pilih **Add New → Project**.
-2. Hubungkan akun GitHub bila diminta.
-3. Pilih repository `ecology-lab-3d`, lalu tekan **Import**.
-4. Atur **Root Directory** ke `./` (folder utama repository).
-5. Biarkan Framework Preset pada **Other** atau deteksi otomatis FastAPI jika ditampilkan.
-6. Jangan isi Build Command atau Output Directory secara manual; biarkan default/otomatis.
-7. Tekan **Deploy**.
-8. Setelah selesai, buka URL `.vercel.app` yang diberikan.
-
-FastAPI dideteksi dari `main.py` dan dependensi `fastapi` di `requirements.txt`. `StaticFiles` di-mount setelah semua endpoint API, sehingga permintaan `/api/*` tidak tertimpa penyaji file statis.
-
-## D. Tes setelah deployment
-
-Buka alamat project Vercel dan tambahkan:
-
-```text
-/api/health
-```
-
-Hasil yang diharapkan berupa JSON dengan `"status":"ok"`.
-
-Tes simulasi dengan mengirim POST JSON ke `/api/simulation/lotka-volterra`:
-
-```json
-{
-  "prey": 45,
-  "predator": 12,
-  "steps": 100,
-  "dt": 0.1
-}
-```
-
-Aplikasi menggunakan Three.js dari CDN `unpkg.com`, jadi browser harus memiliki akses internet untuk memuat scene 3D. Gambar pasangan simbiosis pada Arena Battle sudah tertanam di HTML.
-
-## E. Pembaruan otomatis
-
-Setelah repository terhubung ke Vercel, setiap perubahan yang di-push ke branch production (biasanya `main`) akan memicu deployment baru. Push ke branch lain dapat menghasilkan Preview Deployment.
-
-## Catatan
-
-- Paket ini disiapkan agar dapat diunggah oleh pemilik akun GitHub/Vercel. Paket ini tidak mengunggah atau menerbitkan project ke akun Anda secara otomatis.
-- Jangan memasukkan password, token, atau secret akun ke dalam source code maupun repository.
-- Endpoint `/api/biomass/check` dan `/api/quiz/check` merupakan endpoint kompatibilitas yang hanya mengonfirmasi payload diterima; validasi aktivitas kuis tetap berada pada frontend versi ini.
-
-
-## F. Zona 3 — Eksperimen “Bagaimana Jika Satu Komponen Hilang?”
-
-Setelah siswa menyusun empat tingkat trofik, mereka dapat memilih salah satu komponen untuk disimulasikan hilang: tanaman padi, tikus sawah, ular sawah, atau elang Jawa. Model 3D menampilkan perubahan ukuran organisme secara ilustratif dan panel menjelaskan kemungkinan dampak pada tiga komponen lain.
-
-| Komponen yang hilang | Dampak yang diperkirakan dalam rantai contoh |
-|---|---|
-| Padi | Tikus kekurangan sumber makanan; ular dan elang dapat ikut menurun atau berpindah. |
-| Tikus | Kerusakan padi dapat berkurang sementara; ular dan elang dapat kehilangan salah satu sumber makanan. |
-| Ular | Tikus dapat meningkat dan merusak padi; elang dapat kehilangan salah satu mangsa. |
-| Elang | Ular dapat meningkat; tikus dapat menurun; tekanan pada padi mungkin berkurang. |
-
-**Penting:** seluruh dampak adalah prediksi kualitatif dari rantai sederhana padi → tikus → ular → elang, bukan hasil pengukuran lapangan. Dalam ekosistem nyata, organisme dapat memiliki mangsa atau sumber makanan lain, bermigrasi, dan dipengaruhi musim serta aktivitas manusia. Bila tikus dikendalikan, pembelajaran menekankan Pengendalian Hama Terpadu (PHT) dan perlindungan predator alami; penggunaan racun yang tidak tepat dapat menimbulkan risiko keracunan sekunder pada hewan pemangsa.
-
-Angka 10.000, 1.000, 100, dan 10 kkal menggambarkan **energi** pada contoh aturan sekitar 10%, bukan massa biomassa. Untuk menghitung biomassa, dibutuhkan data massa organisme per satuan luas atau volume.
+Model objek 3D merupakan rekonstruksi prosedural edukatif berbasis Three.js, bukan fotogrametri atau pemindaian objek nyata. Skenario perubahan populasi dan kerusakan ekosistem adalah simulasi kualitatif untuk pembelajaran, bukan prediksi kuantitatif atau data pengukuran lapangan.
